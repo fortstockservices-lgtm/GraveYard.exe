@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS Scripts</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e8341c;
+  --red2: #c0281400;
+  --bg: #07070a;
+  --bg2: #0d0d12;
+  --bg3: #111118;
+  --border: #1a1a26;
+  --border2: #242432;
+  --text: #c8c8d4;
+  --muted: #44445a;
+  --mono: 'Share Tech Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; min-height: 100vh; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(7,7,10,0.92); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 56px;
+}
+.nav-logo { font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .15s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); border-radius: 3px; padding: 7px 18px; text-decoration: none; transition: all .18s; }
+.nav-cta:hover { background: var(--red); color: #fff; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 40px 60px; position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px; opacity: .3;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+}
+.hero-tag { font-size: 11px; font-family: var(--mono); color: var(--red); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(42px, 7vw, 80px); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #fff; margin-bottom: 20px; }
+.hero h1 span { color: var(--red); }
+.hero-sub { font-size: 15px; color: var(--muted); max-width: 520px; letter-spacing: .04em; line-height: 1.6; margin-bottom: 36px; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: var(--red); color: #fff; border: none; border-radius: 3px; padding: 12px 28px; cursor: pointer; text-decoration: none; transition: opacity .18s; }
+.btn-primary:hover { opacity: .85; }
+.btn-outline { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: transparent; color: var(--text); border: 1px solid var(--border2); border-radius: 3px; padding: 12px 28px; cursor: pointer; text-decoration: none; transition: all .18s; }
+.btn-outline:hover { border-color: var(--red); color: var(--red); }
+.hero-stats { display: flex; gap: 40px; margin-top: 56px; justify-content: center; }
+.stat { text-align: center; }
+.stat-num { font-size: 28px; font-weight: 700; color: #fff; letter-spacing: .04em; }
+.stat-label { font-size: 10px; font-family: var(--mono); color: var(--muted); letter-spacing: .1em; margin-top: 3px; }
+
+/* ── SECTION ── */
+section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+.section-tag { font-size: 10px; font-family: var(--mono); color: var(--red); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; }
+.section-title { font-size: clamp(24px, 4vw, 38px); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; margin-bottom: 10px; }
+.section-sub { font-size: 14px; color: var(--muted); letter-spacing: .04em; line-height: 1.6; max-width: 500px; margin-bottom: 40px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* ── SCRIPTS GRID ── */
+.scripts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.script-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 4px;
+  padding: 22px 20px; position: relative; transition: border-color .18s;
+  cursor: pointer;
+}
+.script-card:hover { border-color: var(--border2); }
+.script-card.featured { border-color: #e8341c44; }
+.script-badge {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 9px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 2px;
+}
+.badge-new { background: #e8341c22; color: var(--red); border: 1px solid #e8341c44; }
+.badge-free { background: #22c55e18; color: #22c55e; border: 1px solid #22c55e44; }
+.badge-hot { background: #f59e0b18; color: #f59e0b; border: 1px solid #f59e0b44; }
+.script-icon { font-size: 22px; margin-bottom: 12px; }
+.script-name { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; margin-bottom: 6px; }
+.script-desc { font-size: 12px; color: var(--muted); letter-spacing: .03em; line-height: 1.6; margin-bottom: 14px; }
+.script-footer { display: flex; align-items: center; justify-content: space-between; }
+.script-price { font-size: 14px; font-weight: 700; color: var(--red); font-family: var(--mono); }
+.script-price.free { color: #22c55e; }
+.script-btn { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border2); border-radius: 2px; padding: 5px 12px; background: transparent; cursor: pointer; transition: all .15s; font-family: 'Rajdhani', sans-serif; }
+.script-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* ── FEATURES ── */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.feature-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 22px 18px; }
+.feature-icon { font-size: 20px; margin-bottom: 12px; }
+.feature-title { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; margin-bottom: 6px; }
+.feature-desc { font-size: 12px; color: var(--muted); letter-spacing: .03em; line-height: 1.6; }
+
+/* ── CONTACT ── */
+.contact-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 36px; max-width: 560px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 10px; font-family: var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.field input, .field textarea, .field select {
+  width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 3px;
+  padding: 10px 12px; font-family: var(--mono); font-size: 13px; color: var(--text);
+  outline: none; transition: border-color .15s; resize: vertical;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: #e8341c55; }
+.field textarea { min-height: 110px; }
+.field select option { background: var(--bg3); }
+.submit-btn { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: var(--red); color: #fff; border: none; border-radius: 3px; padding: 12px 28px; cursor: pointer; transition: opacity .18s; font-family: 'Rajdhani', sans-serif; }
+.submit-btn:hover { opacity: .85; }
+.contact-success { display: none; font-size: 12px; font-family: var(--mono); color: #22c55e; margin-top: 14px; letter-spacing: .06em; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border); padding: 28px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; font-family: var(--mono); color: var(--muted); letter-spacing: .06em;
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--red); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  background: var(--bg2); border: 1px solid #e8341c55; border-radius: 3px;
+  padding: 10px 20px; font-size: 12px; font-family: var(--mono); color: var(--red);
+  letter-spacing: .06em; opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* ── CORNER DECO ── */
+.corner-deco { position: relative; }
+.corner-deco::before, .corner-deco::after {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  border-color: var(--red); border-style: solid; opacity: .4;
+}
+.corner-deco::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.corner-deco::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+@keyframes fadeIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: none; } }
+.hero > * { animation: fadeIn .6s ease both; }
+.hero-tag { animation-delay: .1s; }
+.hero h1 { animation-delay: .2s; }
+.hero-sub { animation-delay: .3s; }
+.hero-btns { animation-delay: .4s; }
+.hero-stats { animation-delay: .5s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RS <span>Scripts</span></div>
+  <div class="nav-links">
+    <a href="#scripts">Scripts</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Bestellen</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">— FiveM Scripts & Resources —</div>
+  <h1>RS <span>Scripts</span></h1>
+  <p class="hero-sub">
+    <!-- AANPASSEN: jouw omschrijving hier -->
+    Professionele FiveM scripts voor jouw server. Kwalitatief, snel en op maat gemaakt.
+  </p>
+  <div class="hero-btns">
+    <a href="#scripts" class="btn-primary">Bekijk Scripts</a>
+    <a href="#contact" class="btn-outline">Contact</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <!-- AANPASSEN: jouw aantal scripts -->
+      <div class="stat-num">24+</div>
+      <div class="stat-label">Scripts</div>
+    </div>
+    <div class="stat">
+      <!-- AANPASSEN: jouw klanten aantal -->
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Klanten</div>
+    </div>
+    <div class="stat">
+      <!-- AANPASSEN: jouw servers -->
+      <div class="stat-num">80+</div>
+      <div class="stat-label">Servers</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SCRIPTS -->
+<section id="scripts">
+  <div class="section-tag">— Aanbod —</div>
+  <div class="section-title">Scripts</div>
+  <p class="section-sub">
+    <!-- AANPASSEN: omschrijving scripts sectie -->
+    Alle scripts zijn getest en klaar voor gebruik op jouw FiveM server.
+  </p>
+
+  <div class="scripts-grid">
+
+    <!-- ════ SCRIPT KAART — KOPIEER DIT BLOK VOOR ELK NIEUW SCRIPT ════
+         Verander:
+           badge-new / badge-free / badge-hot  → kies één
+           script-icon                          → emoji of tekst icoon
+           script-name                          → naam van het script
+           script-desc                          → korte beschrijving
+           script-price / .free                 → prijs of "GRATIS"
+    -->
+
+    <div class="script-card featured corner-deco">
+      <span class="script-badge badge-new">Nieuw</span>
+      <div class="script-icon">🎯</div>
+      <div class="script-name">Script Naam Hier</div>
+      <div class="script-desc">Korte omschrijving van wat dit script doet. Verander dit naar jouw eigen tekst.</div>
+      <div class="script-footer">
+        <span class="script-price">€ 0,00</span>
+        <button class="script-btn" onclick="toast('Bestelling wordt verwerkt...')">Kopen</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <span class="script-badge badge-free">Gratis</span>
+      <div class="script-icon">🚗</div>
+      <div class="script-name">Script Naam Hier</div>
+      <div class="script-desc">Korte omschrijving van wat dit script doet. Verander dit naar jouw eigen tekst.</div>
+      <div class="script-footer">
+        <span class="script-price free">GRATIS</span>
+        <button class="script-btn" onclick="toast('Download gestart!')">Download</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <span class="script-badge badge-hot">Hot</span>
+      <div class="script-icon">🏠</div>
+      <div class="script-name">Script Naam Hier</div>
+      <div class="script-desc">Korte omschrijving van wat dit script doet. Verander dit naar jouw eigen tekst.</div>
+      <div class="script-footer">
+        <span class="script-price">€ 0,00</span>
+        <button class="script-btn" onclick="toast('Bestelling wordt verwerkt...')">Kopen</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-icon">💼</div>
+      <div class="script-name">Script Naam Hier</div>
+      <div class="script-desc">Korte omschrijving van wat dit script doet. Verander dit naar jouw eigen tekst.</div>
+      <div class="script-footer">
+        <span class="script-price">€ 0,00</span>
+        <button class="script-btn" onclick="toast('Bestelling wordt verwerkt...')">Kopen</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-icon">🔫</div>
+      <div class="script-name">Script Naam Hier</div>
+      <div class="script-desc">Korte omschrijving van wat dit script doet. Verander dit naar jouw eigen tekst.</div>
+      <div class="script-footer">
+        <span class="script-price">€ 0,00</span>
+        <button class="script-btn" onclick="toast('Bestelling wordt verwerkt...')">Kopen</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <span class="script-badge badge-new">Nieuw</span>
+      <div class="script-icon">🏦</div>
+      <div class="script-name">Script Naam Hier</div>
+      <div class="script-desc">Korte omschrijving van wat dit script doet. Verander dit naar jouw eigen tekst.</div>
+      <div class="script-footer">
+        <span class="script-price">€ 0,00</span>
+        <button class="script-btn" onclick="toast('Bestelling wordt verwerkt...')">Kopen</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">— Waarom RS Scripts —</div>
+  <div class="section-title">Features</div>
+  <p class="section-sub">
+    <!-- AANPASSEN: eigen tekst -->
+    Wat maakt onze scripts anders dan de rest.
+  </p>
+  <div class="features-grid">
+    <!-- AANPASSEN: verander icoon, titel en tekst per feature -->
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Snel & Optimaal</div>
+      <div class="feature-desc">Alle scripts zijn geoptimaliseerd voor minimale server belasting.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛠️</div>
+      <div class="feature-title">Op Maat</div>
+      <div class="feature-desc">Scripts worden aangepast aan jouw server wensen.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Veilig</div>
+      <div class="feature-desc">Anti-cheat proof en getest op de nieuwste FiveM versies.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">Support</div>
+      <div class="feature-desc">Snelle hulp via Discord bij vragen of problemen.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">— Neem contact op —</div>
+  <div class="section-title">Contact</div>
+  <p class="section-sub">
+    <!-- AANPASSEN: eigen tekst -->
+    Wil je een script bestellen of heb je een vraag? Vul het formulier in.
+  </p>
+  <div class="contact-wrap corner-deco">
+    <div class="field">
+      <label>Naam</label>
+      <input type="text" id="c-name" placeholder="Jouw naam">
+    </div>
+    <div class="field">
+      <label>Discord</label>
+      <!-- AANPASSEN: placeholder naar jouw discord tag -->
+      <input type="text" id="c-discord" placeholder="gebruiker#0000">
+    </div>
+    <div class="field">
+      <label>Script interesse</label>
+      <select id="c-script">
+        <!-- AANPASSEN: voeg jouw scripts toe als opties -->
+        <option value="">— Kies een script —</option>
+        <option>Script Naam 1</option>
+        <option>Script Naam 2</option>
+        <option>Script Naam 3</option>
+        <option>Anders / Custom</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Bericht</label>
+      <textarea id="c-msg" placeholder="Beschrijf je wens of vraag..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Versturen</button>
+    <div class="contact-success" id="c-success">✓ Bericht ontvangen! We nemen snel contact op.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 RS Scripts — Alle rechten voorbehouden</div>
+  <div style="display:flex;gap:20px;">
+    <!-- AANPASSEN: jouw discord link -->
+    <a href="#">Discord</a>
+    <a href="#scripts">Scripts</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function submitForm(){
+  const name = document.getElementById('c-name').value.trim();
+  const discord = document.getElementById('c-discord').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  if(!name || !discord || !msg){
+    toast('Vul alle velden in!');
+    return;
+  }
+  document.getElementById('c-success').style.display = 'block';
+  toast('Bericht verstuurd!');
+}
+</script>
+</body>
+</html>
